@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8501f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Tipidoo – Compare and Save</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fbf3e2;--card:#fffcf4;--ink:#2b2118;--mute:#7a6a58;--acc:#e8501f;--ok:#17805a;--line:#ecdfc6;--soft:#e3f1e6;--accs:#fde3d6;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130f;--card:#231d17;--ink:#f5ecdd;--mute:#b3a48f;--acc:#ff7a45;--ok:#42c796;--line:#3a3026;--soft:#1c3128;--accs:#3d2417}}
+:root[data-theme="dark"]{--bg:#17130f;--card:#231d17;--ink:#f5ecdd;--mute:#b3a48f;--acc:#ff7a45;--ok:#42c796;--line:#3a3026;--soft:#1c3128;--accs:#3d2417}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:left}
+#app{max-width:430px;margin:0 auto;min-height:100vh;padding:14px 16px 100px}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.5px;color:var(--acc)}
+h2{font-size:18px;font-weight:800;margin:22px 0 10px}
+.mute{color:var(--mute);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ic{width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:18px;text-align:center;flex:0 0 40px}
+.search{display:flex;gap:10px;align-items:center;margin-top:14px;background:var(--card);border-radius:14px;padding:0 14px;border:1px solid var(--line)}
+.search input{flex:1;border:0;outline:0;background:none;color:var(--ink);font:inherit;padding:13px 0;min-width:0}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:3px;margin-top:12px}
+.seg button{flex:1;text-align:center;padding:8px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mute)}
+.seg button.on{background:var(--card);color:var(--ink)}
+.live{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--mute)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.25}}@keyframes fl{0%{background:var(--accs)}100%{background:var(--card)}}
+.flash{animation:fl 2s}
+.brands{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px}
+.bt{flex:0 0 62px;text-align:center;font-size:11px;font-weight:600}
+.lg{position:relative;display:grid;place-items:center;overflow:hidden;width:54px;height:54px;margin:0 auto 3px;border-radius:16px;color:#fff;font-weight:800;font-size:18px;border:3px solid transparent}
+.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px}
+.lg.s{width:42px;height:42px;border-radius:12px;font-size:15px;margin:0;flex:0 0 42px;border-width:0}
+.bt.on .lg{border-color:var(--acc)}.bt:not(.on){opacity:.45}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.feat .r{display:flex;justify-content:space-between;padding:3px 0}
+.save{display:flex;justify-content:space-between;color:var(--ok);font-weight:800;margin-top:6px}
+.note{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px}
+.btn{display:block;width:100%;margin-top:12px;padding:13px;border-radius:14px;color:#fff;font-weight:800;background:var(--acc);text-align:center}
+.btn.o{background:none;color:var(--acc);border:2px solid var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}.gc i{font-size:28px;font-style:normal}.gc b{display:block}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px;width:100%}
+.item.best{border:2px solid var(--ok)}
+.item .m{flex:1;min-width:0}.pr{text-align:right}.pr b{font-size:19px;display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.ch{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--ok);font-weight:600}.ch.no{background:var(--line);color:var(--mute);text-decoration:line-through}
+.fc{flex:0 0 auto;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:13px}.fc.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--ok);margin-right:4px}.tag.x{background:var(--accs);color:var(--acc)}
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(430px,100%);display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+#nav button{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mute);gap:2px;min-width:64px}
+#nav span{font-size:22px;filter:grayscale(1)}#nav .on{color:var(--acc);font-weight:700}#nav .on span{filter:none}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:none;align-items:flex-end;justify-content:center}
+#sheet>div{background:var(--card);width:min(430px,100%);border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-110px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;transition:transform .25s;max-width:90%;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+.bar{display:flex;align-items:center;gap:12px}.bar h2{margin:0}
+.empty{text-align:center;padding:40px 10px;color:var(--mute)}.empty i{display:block;font-size:42px;font-style:normal}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"><div id="screen"></div></div>
+<nav id="nav">
+  <button data-a="tab" data-v="home"><span>🏠</span>Home</button>
+  <button data-a="tab" data-v="cmp"><span>⚖️</span>Compare</button>
+  <button data-a="tab" data-v="brands"><span>🍔</span>Brands</button>
+  <button data-a="tab" data-v="saved"><span>🔖</span>Saved</button>
+</nav>
+<div id="sheet" data-a="x"><div id="sheetbox"></div></div>
+<div id="toast" role="status"></div>
+<script src="menu.js"></script>
+<script>
+const $=s=>document.querySelector(s),P=n=>"₱"+n;
+const PR=[];let _i=0;
+Object.keys(MENU).forEach(b=>MENU[b].forEach(r=>PR.push({id:"p"+(_i++),b,c:r[0],n:r[1],p:r[2],pc:r[3]||1,inc:(r[4]||"").split(" ").filter(Boolean),t:Date.now()-(60+Math.random()*1500)*1000})));
+const L=(()=>{try{return JSON.parse(localStorage.getItem("tipidoo3")||"{}")}catch(e){return{}}})();
+const S={tab:"home",view:"main",c:"Chicken",b:"j",q:"",ch:L.ch||"store",sort:"price",theme:L.theme||"auto",sel:new Set(L.sel||Object.keys(B)),req:new Set(),saved:new Set(L.saved||[]),alert:new Set(L.alert||[]),flash:"",sheet:"",last:Date.now()};
+const save=()=>{try{localStorage.setItem("tipidoo3",JSON.stringify({ch:S.ch,theme:S.theme,sel:[...S.sel],saved:[...S.saved],alert:[...S.alert]}))}catch(e){}};
+const dark=()=>S.theme==="dark"||(S.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+const applyTheme=()=>{S.theme==="auto"?delete document.documentElement.dataset.theme:document.documentElement.dataset.theme=S.theme;
+ const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dark()?"#17130f":"#fbf3e2"};
+let tt;const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3000)};
+const soon=n=>toast(n+" isn’t available in this demo yet.");
+const pr=x=>S.ch==="store"?x.p:Math.round(x.p*1.12);
+const key=x=>S.sort==="pc"?pr(x)/x.pc:pr(x);
+const list=(c,req=[])=>PR.filter(x=>x.c===c&&S.sel.has(x.b)&&req.every(r=>x.inc.includes(r))).sort((a,b)=>key(a)-key(b));
+const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<5?"just now":s<60?s+"s ago":Math.round(s/60)+" min ago"};
+const empty=(i,t,s)=>`<div class="empty"><i>${i}</i><b>${t}</b><p>${s}</p></div>`;
+const emo=c=>CATS.find(x=>x[0]===c)[1];
+const themeBtn=()=>`<button class="ic" data-a="theme" aria-label="Switch light or dark mode">${dark()?"☀️":"🌙"}</button>`;
+const logo=(b,sm)=>`<span class="lg ${sm?"s":""}" style="background:${B[b].c}">${B[b].i}<img src="assets/brands/${B[b].f}" alt="${B[b].n} logo" onerror="this.remove()"></span>`;
+const seg=()=>`<div class="seg"><button class="${S.ch==="store"?"on":""}" data-a="ch" data-v="store">In-store prices</button><button class="${S.ch==="app"?"on":""}" data-a="ch" data-v="app">Delivery app prices</button></div>${S.ch==="app"?`<p class="mute" style="margin-top:6px">Delivery prices are sample estimates (about +12%).</p>`:""}`;
+const liveBar=()=>`<div class="live"><i></i>Live prices · last change <span class="ago" data-t="${S.last}">${ago(S.last)}</span> · simulated for demo</div>`;
+const brandRow=()=>`<div class="brands">${Object.keys(B).map(b=>`<button class="bt ${S.sel.has(b)?"on":""}" data-a="sel" data-v="${b}" aria-label="Toggle ${B[b].n}">${logo(b)}${B[b].n}</button>`).join("")}</div>`;
+function row(x,best,extra){const all=[...new Set(PR.filter(y=>y.c===x.c).flatMap(y=>y.inc))];
+ return `<button class="item ${best?"best":""} ${S.flash===x.id?"flash":""}" data-a="sheet" data-v="${x.b}">${logo(x.b,1)}<div class="m"><b>${x.n}</b><div class="mute">${B[x.b].n} · ${x.c}</div><div class="chips">${best?`<span class="tag">Cheapest</span>`:""}${extra>0?`<span class="tag x">+${P(extra)}</span>`:""}${all.map(i=>`<span class="ch ${x.inc.includes(i)?"":"no"}">${i.replace("-"," ")}</span>`).join("")}</div></div><div class="pr"><b>${P(pr(x))}</b>${x.pc>1?`<span class="mute">${P(Math.round(pr(x)/x.pc))}/pc</span><br>`:""}<span class="mute ago" data-t="${x.t}">${ago(x.t)}</span></div></button>`}
+function catCard(c){const o=list(c);return `<button class="gc" data-a="cmpc" data-v="${c}"><i>${emo(c)}</i><b>${c}</b>${o.length?`<div class="mute">From ${P(pr(o[0]))} · ${o.length} items</div>`:`<div class="mute">None selected</div>`}</button>`}
+function vHome(){
+ const a=PR.find(x=>x.n==="Chickenjoy Bucket, 4 pcs"),b=PR.find(x=>x.n==="Chickenjoy Solo with Rice ×4");
+ let feat="";if(a&&b){const lo=pr(a)<=pr(b)?a:b,hi=lo===a?b:a,d=lo.inc.filter(i=>!hi.inc.includes(i));
+  feat=`<h2>Featured comparison</h2><div class="feat"><b>Chicken bucket vs. individual meals</b><div class="mute">${B[a.b].n}, 4 pcs</div><div class="r"><span>${a.n}</span><span>${P(pr(a))}</span></div><div class="r"><span>${b.n}</span><span>${P(pr(b))}</span></div><div class="save"><span>Potential savings</span><span>${P(pr(hi)-pr(lo))}</span></div>${d.length?`<div class="note">The cheaper option also includes ${d.join(", ")}. The other one doesn’t.</div>`:""}<button class="btn" data-a="cmpc" data-v="Bundles">Compare now</button></div>`}
+ const res=()=>{const q=S.q.toLowerCase();const o=PR.filter(x=>S.sel.has(x.b)&&(x.n.toLowerCase().includes(q)||B[x.b].n.toLowerCase().includes(q)||x.c.toLowerCase().includes(q))).sort((x,y)=>pr(x)-pr(y));return o.length?o.map(x=>row(x)).join(""):empty("🔎","No matches","Try “chicken”, “rice” or a brand name.")};
+ const cp=CATS.map(([c])=>list(c)[0]).filter(Boolean);
+ return `<div class="row"><h1>Tipidoo</h1><div class="row">${themeBtn()}<button class="ic" data-a="soon" data-v="Notifications" aria-label="Notifications">🔔</button></div></div><p class="mute">Compare fast food. Spend less.</p>
+<div class="search"><span>🔍</span><input id="q" placeholder="Are you hungry? Search food or brand" aria-label="Search"></div>
+${S.q?`<h2>Results</h2>${res()}`:`${seg()}${liveBar()}<h2>Brands</h2>${brandRow()}${feat}
+<h2>Categories</h2><div class="grid">${CATS.map(([c])=>catCard(c)).join("")}</div>
+<h2>Cheapest pick per category</h2>${cp.map(x=>`<button class="item" data-a="cmpc" data-v="${x.c}"><span style="font-size:28px">${emo(x.c)}</span><div class="m"><b>${x.c}</b><div class="mute">${B[x.b].n} · ${x.n}</div></div><b>${P(pr(x))}</b></button>`).join("")||empty("⚖️","No brands selected","Tap the logos above.")}`}`}
+function vCmpList(){return `<div class="row"><h1>Compare</h1>${themeBtn()}</div><p class="mute">Pick a category to compare every brand.</p>${seg()}<h2>Brands</h2>${brandRow()}<div class="grid" style="margin-top:8px">${CATS.map(([c])=>catCard(c)).join("")}</div>`}
+function vCmp(){const c=S.c,inc=[...new Set(PR.filter(x=>x.c===c).flatMap(x=>x.inc))],o=list(c,[...S.req]),best=o[0],worst=o[o.length-1];
+ return `<div class="bar"><button class="ic" data-a="back" aria-label="Back">←</button><h2>${emo(c)} ${c}</h2><button class="ic" style="margin-left:auto" data-a="save" data-v="${c}" aria-label="Save comparison">${S.saved.has(c)?"🔖":"🏷️"}</button>${themeBtn()}</div>
+${seg()}${liveBar()}
+<div class="seg"><button class="${S.sort==="price"?"on":""}" data-a="sort" data-v="price">Lowest price</button><button class="${S.sort==="pc"?"on":""}" data-a="sort" data-v="pc">Lowest per piece</button></div>
+${inc.length?`<h2 style="font-size:15px;margin-bottom:6px">Must include</h2><div class="scroll">${inc.map(i=>`<button class="fc ${S.req.has(i)?"on":""}" data-a="req" data-v="${i}">${i.replace("-"," ")}</button>`).join("")}</div>`:""}
+${o.length>1?`<div class="note" style="margin:10px 0"><b>Best pick: ${B[best.b].n} · ${best.n}</b><br>${P(pr(worst)-pr(best))} less than the most expensive listed${S.req.size?" with your must-haves":""}. Items differ in size, so check the chips.</div>`:""}
+<div style="margin-top:8px">${o.length?o.map((x,i)=>row(x,i===0&&o.length>1,pr(x)-pr(best))).join(""):empty("🍽️","No options","Nothing matches. Remove a must-have or select more brands.")}</div>
+${best?`<button class="btn" data-a="sheet" data-v="${best.b}">📍 Nearest ${B[best.b].n} branches</button>`:""}
+<button class="btn o" data-a="alert" data-v="${c}">${S.alert.has(c)?"🔔 Price alert on":"🔕 Alert me when cheaper"}</button>`}
+function vBrands(){return `<div class="row"><h1>Brands</h1>${themeBtn()}</div><div class="grid" style="margin-top:12px">${Object.keys(B).map(b=>`<button class="gc" data-a="brand" data-v="${b}">${logo(b)}<b style="text-align:center">${B[b].n}</b><div class="mute" style="text-align:center">${PR.filter(x=>x.b===b).length} menu items</div></button>`).join("")}</div>`}
+function vBrand(){const b=S.b;return `<div class="bar"><button class="ic" data-a="back" aria-label="Back">←</button>${logo(b,1)}<h2>${B[b].n}</h2>${themeBtn()}</div>${seg()}${CATS.map(([c,e])=>{const o=PR.filter(x=>x.b===b&&x.c===c);return o.length?`<h2>${e} ${c}</h2>${o.map(x=>row(x)).join("")}`:""}).join("")}<button class="btn" data-a="sheet" data-v="${b}">📍 Nearest branches</button>`}
+function vSaved(){const s=CATS.filter(([c])=>S.saved.has(c));return `<div class="row"><h1>Saved</h1>${themeBtn()}</div><p class="mute">Your saved comparisons, with live prices.</p><div style="margin-top:12px">${s.length?s.map(([c,e])=>{const o=list(c);return `<button class="item" data-a="cmpc" data-v="${c}"><span style="font-size:28px">${e}</span><div class="m"><b>${c}</b><div class="mute">${o.length?"Cheapest: "+B[o[0].b].n+" · "+P(pr(o[0])):"No options"}</div></div>${S.alert.has(c)?"🔔":""}</button>`}).join(""):empty("🔖","Nothing saved yet","Open a category and tap the tag icon to save it.")}</div>`}
+function sheet(){const b=S.sheet;if(!b)return"";const i=Object.keys(B).indexOf(b);
+ return `<div class="row"><b style="font-size:18px">${logo(b,1)} Nearest ${B[b].n}</b></div><p class="mute">Sample branches. The full version will find real branches near you with Google Maps.</p>${[["Branch near Quezon Ave.",.6],["Branch near Timog Ave.",1.3],["Branch near Cubao",2.1]].map(x=>`<div class="item" style="margin-top:8px"><span style="font-size:22px">📍</span><div class="m"><b>${x[0]}</b><div class="mute">${(x[1]+i*.2).toFixed(1)} km · sample</div></div><button class="tag" data-a="soon" data-v="Directions">Directions</button></div>`).join("")}<button class="btn" data-a="close">Close</button>`}
+function render(){const v=S.view;let h;
+ if(v==="cmp")h=vCmp();else if(v==="brand")h=vBrand();else h={home:vHome,cmp:vCmpList,brands:vBrands,saved:vSaved}[S.tab]();
+ $("#screen").innerHTML=h;applyTheme();
+ const q=$("#q");if(q){q.value=S.q;q.oninput=()=>{S.q=q.value;render();const n=$("#q");n.focus();n.setSelectionRange(n.value.length,n.value.length)}}
+ $("#nav").style.display=v==="main"?"flex":"none";
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.tab));
+ $("#sheet").style.display=S.sheet?"flex":"none";$("#sheetbox").innerHTML=sheet();save()}
+function simulate(){const x=PR[Math.floor(Math.random()*PR.length)],d=(Math.random()<.6?-1:1)*(2+Math.floor(Math.random()*6));
+ x.p=Math.max(20,x.p+d);x.t=S.last=Date.now();S.flash=x.id;setTimeout(()=>{S.flash=""},2000);
+ if(S.alert.has(x.c)&&d<0)toast("🔔 Price alert: "+B[x.b].n+" "+x.n+" dropped to "+P(pr(x)));
+ else toast("Live update: "+B[x.b].n+" "+x.n+" is now "+P(pr(x))+(d<0?" (↓":" (↑")+P(Math.abs(d))+")");
+ render()}
+setTimeout(simulate,9000);setInterval(simulate,25000);
+setInterval(()=>document.querySelectorAll(".ago").forEach(e=>e.textContent=ago(+e.dataset.t)),1000);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ if(a==="x"){if(e.target.id==="sheet")S.sheet="";else return}
+ else if(a==="close")S.sheet="";
+ else if(a==="sheet")S.sheet=v;
+ else if(a==="theme")S.theme=dark()?"light":"dark";
+ else if(a==="tab"){S.tab=v;S.view="main";S.q="";scrollTo(0,0)}
+ else if(a==="cmpc"){S.c=v;S.req=new Set();S.view="cmp";scrollTo(0,0)}
+ else if(a==="brand"){S.b=v;S.view="brand";scrollTo(0,0)}
+ else if(a==="back")S.view="main";
+ else if(a==="ch")S.ch=v;
+ else if(a==="sort")S.sort=v;
+ else if(a==="sel"){S.sel.has(v)?(S.sel.size>2?S.sel.delete(v):toast("Keep at least 2 brands to compare.")):S.sel.add(v)}
+ else if(a==="req"){S.req.has(v)?S.req.delete(v):S.req.add(v)}
+ else if(a==="save"){S.saved.has(v)?S.saved.delete(v):S.saved.add(v);toast(S.saved.has(v)?"Comparison saved.":"Removed from saved.")}
+ else if(a==="alert"){S.alert.has(v)?S.alert.delete(v):S.alert.add(v);toast(S.alert.has(v)?"We’ll alert you when this gets cheaper.":"Price alert off.")}
+ else if(a==="soon")return soon(v);
+ render()});
+render();
+if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
